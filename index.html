@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="APOCALYPSE DESKTOP — a free-first mobile desktop workspace.">
+  <title>APOCALYPSE DESKTOP</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="desktop">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">A</span><span>APOCALYPSE <b>DESKTOP</b></span></div>
+      <div class="top-status"><span class="status-dot"></span> LOCAL WORKSPACE <span id="clock">--:--</span></div>
+    </header>
+    <section class="hero">
+      <div class="eyebrow">YOUR WORKSPACE. YOUR RULES.</div>
+      <h1>Welcome to your<br><span>command center.</span></h1>
+      <p>A lightweight desktop experience designed to run from your phone. Open a tool to get started.</p>
+      <button class="primary" id="openStart">Open workspace ↗</button>
+      <span class="build-tag">PROTOTYPE 0.1 · FREE BUILD</span>
+    </section>
+    <section class="workspace">
+      <div class="section-heading"><div><span class="eyebrow">WORKSPACE</span><h2>Applications</h2></div><span class="muted">SELECT A TOOL</span></div>
+      <div class="app-grid">
+        <button class="app-tile" data-app="files"><span class="app-icon cyan">▤</span><strong>My Files</strong><small>Notes & documents</small></button>
+        <button class="app-tile" data-app="editor"><span class="app-icon violet">⌘</span><strong>Code Studio</strong><small>Edit & export code</small></button>
+        <button class="app-tile" data-app="terminal"><span class="app-icon green">›_</span><strong>Terminal</strong><small>Command practice</small></button>
+        <button class="app-tile" data-app="unity"><span class="app-icon orange">◈</span><strong>Unity Setup</strong><small>Personal onboarding</small></button>
+        <button class="app-tile" data-app="cloud"><span class="app-icon blue">☁</span><strong>Cloud PC</strong><small>Not enabled</small></button>
+        <button class="app-tile" data-app="about"><span class="app-icon pink">✦</span><strong>About</strong><small>Project information</small></button>
+      </div>
+    </section>
+    <section class="notice"><span class="notice-icon">i</span><div><strong>Zero-budget first release</strong><p>This prototype runs in your browser. It does not install Windows or run Unity Editor. No paid cloud service is enabled. Cloud computing is excluded from this release.</p></div></section>
+    <footer><span>© APOCALYPSE DESKTOP</span><span>BUILT FOR THE NEXT FRONTIER</span></footer>
+  </main>
+  <nav class="taskbar"><button class="task-home" id="homeButton" aria-label="Open applications">A</button><span class="task-label">APOCALYPSE DESKTOP</span><span class="task-clock" id="taskClock">--:--</span></nav>
+  <div class="overlay" id="overlay" hidden>
+    <section class="window" role="dialog" aria-modal="true" aria-labelledby="windowTitle">
+      <header class="window-head"><strong id="windowTitle">Workspace</strong><button class="close-window" id="closeWindow" aria-label="Close">×</button></header>
+      <div class="window-body" id="windowBody"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
