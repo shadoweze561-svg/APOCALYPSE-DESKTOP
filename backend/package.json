@@ -1,0 +1,11 @@
+{
+  "name": "apocalypse-desktop-remote-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
