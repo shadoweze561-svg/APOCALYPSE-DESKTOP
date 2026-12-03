@@ -5,6 +5,10 @@ on:
   push:
     paths:
       - "android/**"
+      - "index.html"
+      - "styles.css"
+      - "app.js"
+      - "sw.js"
       - ".github/workflows/android-apk.yml"
 
 permissions:
