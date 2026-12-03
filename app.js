@@ -24,3 +24,6 @@ document.querySelectorAll("[data-app]").forEach(b=>b.addEventListener("click",()
 $("#homeButton").onclick=()=>{startMenu.hidden=!startMenu.hidden};$("#closeStart").onclick=()=>startMenu.hidden=true;document.addEventListener("click",e=>{if(!e.target.closest("#startMenu")&&!e.target.closest("#homeButton")&&!e.target.closest("[data-app]"))startMenu.hidden=true});
 function updateClock(){const t=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});$("#clock").textContent=t;$("#taskClock").textContent=t}updateClock();setInterval(updateClock,30000);
 if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("./sw.js").catch(()=>{});
+
+const landscapeButton=$("#landscapeButton");
+if(landscapeButton)landscapeButton.addEventListener("click",async()=>{try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock("landscape");notify("Laptop mode enabled")}catch(e){notify("Please rotate your phone sideways. Your browser does not allow automatic rotation.")}});
