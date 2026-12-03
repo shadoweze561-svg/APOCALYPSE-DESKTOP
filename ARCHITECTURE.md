@@ -1,21 +1,30 @@
 # APOCALYPSE DESKTOP Architecture
 
+## Product direction
+A hybrid desktop: a browser-based desktop shell on Android and desktop browsers, plus an optional authenticated remote-computing backend for genuine desktop workloads.
+
 ## Phase 1 — Browser desktop core
-A static installable PWA provides a mobile-first desktop shell and lightweight browser tools. The current release includes a local text-file workspace, file import/export, a restricted HTML preview, a learning terminal simulator, arithmetic calculator, web launcher, Unity learning links, backup export and system information.
+A static installable PWA provides a mobile-first desktop shell and lightweight browser tools. It includes local text-file storage/import/export, sandboxed HTML preview, a command-learning simulator, calculator, web launcher with bookmarks/history, Unity learning links, backup export and system information.
+
+## Phase 2 — Remote workstation foundation
+The `backend/` directory contains a Node.js API scaffold for provider discovery and remote-session lifecycle. It is intentionally non-provisioning and returns no cloud resources. It must be deployed separately from GitHub Pages. Provider-specific adapters, authentication, remote desktop streaming, session control, usage metering and billing controls are not yet connected.
+
+## Phase 3 — Paid compute and Unity
+A compatible remote Windows workstation may eventually run desktop software and Unity Editor. Requirements include provider/region availability, CPU/GPU/RAM/storage sizing, network quality, remote display/input, Unity licensing eligibility, secure account sign-in, and robust session stop/delete controls. Unity Editor compatibility must be tested on the selected host.
 
 ## Local storage
-Workspace documents are stored in browser localStorage on the current device. Users should export backups; clearing browser data can erase local documents. The app does not have unrestricted access to Android storage.
+Workspace documents, bookmarks and history are stored in browser localStorage on the current device. Users should export backups; clearing browser data can erase local data. The app does not have unrestricted access to Android storage.
 
 ## Important boundaries
-- This is a web desktop environment, not a Windows emulator.
+- The browser shell is not a Windows emulator.
 - The terminal is a command-learning simulator, not a real shell.
-- The code studio edits text and previews HTML in a sandboxed iframe; it does not compile native apps.
-- The web launcher opens websites in the system browser; it is not a full embedded browser.
-- Unity Editor requires a compatible computer or a separately provisioned remote workstation.
-- The Cloud Workstation panel is informational only. No cloud host, subscription, trial or payment is activated.
+- Code Studio previews HTML in a sandbox; it does not compile native apps.
+- Websites open in the system browser when embedding is blocked.
+- The Cloud Workstation panel is a roadmap/status view, not an active cloud PC.
+- No provider, subscription, trial, server, or payment is activated by this repository.
 
-## Future hybrid workstation
-A real remote Windows or Linux host may later provide native desktop applications and Unity Editor. Before connecting any provider, compare compute/GPU capability, storage, bandwidth, idle billing, regional availability, security and cancellation terms. Obtain the user's explicit approval before any purchase or paid provisioning.
+## Cost and safety gates
+Before any paid provisioning, the user must approve the provider, region, machine configuration, estimated price, billing interval and maximum spending cap. Display idle/storage/bandwidth charges and cancellation terms. Add server-side budget enforcement, automatic idle shutdown, short-lived credentials, audit logs and an emergency stop. Never embed API keys or provider credentials in frontend code or commit them to Git.
 
 ## Security
-Never collect payment card details, Unity passwords, cloud secrets or API keys in this PWA. Use official provider-hosted authentication flows for future integrations.
+Never collect payment card details, Unity passwords, cloud secrets or API keys in the PWA. Use official provider-hosted authentication flows. Keep all provider credentials server-side.
